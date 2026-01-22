@@ -1,0 +1,153 @@
+# My name is Vachhani Ruhsitaben Pravinbhai
+# INFO 6105- Spring 2026- Homework 1 
+# Student ID: 002034308
+
+```{r}
+# Print confirmation message
+print("R is working!")
+# Show R version
+R.version$version.string
+# Show your system information
+Sys.info()["sysname"]
+# Test basic math
+2 + 2
+# Test vector creation
+test_vector <- c(1, 2, 3, 4, 5)
+test_vector
+# Test statistical function
+mean(test_vector)
+```
+
+# Part 3: Descriptive Statistics Practice (30 points)
+# Dataset: API Response Times
+# You’ve been asked to analyze response times (in milliseconds) for a new API endpoint at your
+# company. The data represents 50 requests made during peak hours.
+# Download the file api_response_times.csv from Canvas.
+
+```{r}
+cat("Load the CSV file (hint: use read.csv())\n")
+api_data <- read.csv("/Users/Rushita/Downloads/Study/Data Science Engineering Methods/Week 1/Home work/api_response_dataset.csv")
+
+cat("Loaded the CSV file successfully\n")
+response_times <- api_data[, 1] # Selecting the first column to work with vectors
+
+cat("Display the first 10 observations\n")
+head(response_times, 10)
+
+cat("Report the total number of observations\n")
+length(response_times)
+
+cat("Calculate the minimum and maximum values\n")
+cat("Minimum Value:",min(response_times),"\n")
+cat("Maximum Value:",max(response_times),"\n")
+
+cat("Calculate the range (max - min)\n")
+cat("Range delta (max - min):",max(response_times) - min(response_times))
+cat("\nRange period(max - min):",min(response_times), "-", max(response_times))
+
+```
+
+#3.2 Calculate Descriptive Statistics (10 points)
+#Calculate the following statistics for the response times.
+
+```{r}
+
+# a) Mean:
+cat("Mean:",mean(response_times),"\n")
+# b) Median:
+cat("Median:",median(response_times),"\n")
+# c) Standard Deviation:
+cat("Standard deviation:",sd(response_times),"\n")
+# d) Interquartile Range (IQR):
+cat("IQR:",IQR(response_times),"\n")
+# e) Five Number Summary (use summary() function):
+cat("Five number summary with mean\n")
+summary(response_times)
+
+```
+
+#3.3 Apply the 1.5×IQR Rule (5 points)
+#Use the 1.5×IQR rule to detect outliers in the dataset.
+
+```{r}
+
+cat("Step 1: Calculate Q1, Q3, and IQR\n")
+Q1 <- quantile(response_times, 0.25)
+Q3 <- quantile(response_times, 0.75)
+iqr <- IQR(response_times)
+
+cat("Q1 =", Q1, "\n")
+cat("Q3 =", Q3, "\n")
+cat("IQR =", iqr, "\n")
+
+cat("\nStep 2: Calculate lower and upper fences\n")
+lower_fence <- Q1 - 1.5 * iqr
+upper_fence <- Q3 + 1.5 * iqr
+cat("Lower Fence:", lower_fence, "\n")
+cat("Upper Fence:", upper_fence, "\n")
+
+cat("\nStep 3: Identify outliers (write R code to find values outside the fences)\n")
+outliers <- response_times[response_times < lower_fence | 
+                           response_times > upper_fence]
+
+cat("How many outliers did you find?:", length(outliers), "\n")
+cat("What are the outlier values?:", outliers, "\n")
+
+```
+
+#3.4 Create Visualizations (10 points)
+#Create the following visualizations using R:
+#a) Histogram (5 points)
+#Create a professional histogram with:
+# Appropriate title
+# Labeled axes
+# Color of your choice
+# Mean and median lines (different colors/styles)
+# Legend identifying the lines
+
+```{r}
+
+# Create a professional histogram with title, Labeled axes, and Color of your choice
+hist(response_times,
+     main = "Distribution of API Response Times",
+     xlab = "Response Time (ms)",
+     ylab = "Frequency",
+     col = "lightblue",
+     border = "white",
+     breaks = 10)
+
+# Mean and median lines (different colors/styles)
+abline(v = mean(response_times), col = "red", lwd = 2, lty = 2)   # Dashed red line for Mean
+abline(v = median(response_times), col = "blue", lwd = 2, lty = 1) # Solid blue line for Median
+
+# Legend identifying the lines
+legend("topright",
+       legend = c("Mean", "Median"),
+       col = c("red", "blue"),
+       lty = c(2, 1),
+       lwd = 2)
+
+```
+
+#b) Boxplot (5 points)
+#Create a boxplot showing the five number summary and outliers.
+
+```{r}
+
+boxplot(response_times,
+        horizontal = TRUE,
+        main = "Response Time (Horizontal Boxplot View)",
+        xlab = "score",
+        col = "yellow")
+
+boxplot(response_times,
+        main = "Response Time (Vertical Boxplot View)",
+        xlab = "score",
+        col = "yellow")
+
+```
+
+
+
+
+
