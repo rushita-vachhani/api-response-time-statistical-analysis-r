@@ -1,7 +1,3 @@
-# My name is Vachhani Ruhsitaben Pravinbhai
-# INFO 6105- Spring 2026- Homework 1 
-# Student ID: 002034308
-
 ```{r}
 # Print confirmation message
 print("R is working!")
